@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@stream-io/feeds-react-sdk": "^1.0.27",
     "@tailwindcss/vite": "^4.3.5",
     "daisyui": "^5.8.3",
     "react": "^19.3.1",
