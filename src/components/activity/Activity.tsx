@@ -9,6 +9,7 @@ import { CommentComposer } from '../comments/CommentComposer';
 
 export const Activity = ({ activity }: { activity: ActivityResponse }) => {
   const currentUser = useClientConnectedUser();
+  const image = activity.attachments[0]?.image_url;
 
   return (
     <div className="w-full p-4 bg-base-100 card border border-base-300">
@@ -30,6 +31,13 @@ export const Activity = ({ activity }: { activity: ActivityResponse }) => {
               )}
           </div>
           <p className="w-full">{activity.text}</p>
+          {image && (
+            <img
+              src={image}
+              alt="Uploaded image"
+              className="w-50 h-50 object-cover rounded-lg"
+            />
+          )}
           <div className="w-full flex flex-col gap-2">
             <div className="flex flex-row gap-2">
               <button type="button" className="btn cursor-default">
