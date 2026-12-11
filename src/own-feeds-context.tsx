@@ -30,6 +30,10 @@ export const OwnFeedsContextProvider = ({ children }: PropsWithChildren) => {
   useEffect(() => {
     if (!connectedUser || !client) return;
 
+    // React Strict Mode runs effects twice in development: ignore the result
+    // of a cleaned-up run so the follow below is only sent once
+    let cancelled = false;
+
     const feed = client.feed('user', connectedUser.id);
     setOwnFeed(feed);
 
@@ -40,6 +44,7 @@ export const OwnFeedsContextProvider = ({ children }: PropsWithChildren) => {
       feed.getOrCreate({ watch: true }),
       timeline.getOrCreate({ watch: true, limit: 10 }),
     ]).then(() => {
+      if (cancelled) return;
       // You typically create these relationships on your server-side, we do this here for simplicity
       const alreadyFollows = feed.currentState.own_follows?.find(
         (follow) => follow.source_feed.feed === timeline.feed,
@@ -48,6 +53,7 @@ export const OwnFeedsContextProvider = ({ children }: PropsWithChildren) => {
     });
 
     return () => {
+      cancelled = true;
       setOwnFeed(undefined);
       setOwnTimeline(undefined);
     };

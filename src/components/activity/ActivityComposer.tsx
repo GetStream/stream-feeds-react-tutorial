@@ -43,7 +43,7 @@ export const ActivityComposer = () => {
           <button
             className="btn btn-primary flex-shrink-0"
             onClick={sendActivity}
-            disabled={!newText}
+            disabled={!newText && !imageUrl}
           >
             Post
           </button>
