@@ -20,6 +20,8 @@ export const FileUpload = ({
         if (image_url) {
           onImageUploaded(image_url);
         }
+      } catch (error) {
+        console.error(error);
       } finally {
         setIsUploading(false);
       }

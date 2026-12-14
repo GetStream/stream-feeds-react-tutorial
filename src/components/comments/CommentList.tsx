@@ -1,5 +1,5 @@
 import {
-  ActivityResponse,
+  type ActivityResponse,
   useActivityComments,
 } from '@stream-io/feeds-react-sdk';
 import { useEffect } from 'react';

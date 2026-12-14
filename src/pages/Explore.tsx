@@ -18,7 +18,7 @@ export const Explore = () => {
 
   useEffect(() => {
     if (feed) {
-      feed.getOrCreate({ limit: 10 });
+      feed.getOrCreate({ limit: 10 }).catch(console.error);
     }
   }, [feed]);
 

@@ -1,4 +1,7 @@
-import { ActivityResponse, useFeedsClient } from '@stream-io/feeds-react-sdk';
+import {
+  type ActivityResponse,
+  useFeedsClient,
+} from '@stream-io/feeds-react-sdk';
 import { useState, useCallback } from 'react';
 
 export const CommentComposer = ({
@@ -10,12 +13,16 @@ export const CommentComposer = ({
   const [commentDraft, setCommentDraft] = useState('');
 
   const addComment = useCallback(async () => {
-    await client?.addComment({
-      object_id: activity.id,
-      object_type: 'activity',
-      comment: commentDraft,
-    });
-    setCommentDraft('');
+    try {
+      await client?.addComment({
+        object_id: activity.id,
+        object_type: 'activity',
+        comment: commentDraft,
+      });
+      setCommentDraft('');
+    } catch (error) {
+      console.error(error);
+    }
   }, [client, activity.id, commentDraft]);
 
   return (

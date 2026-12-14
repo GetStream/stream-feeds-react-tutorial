@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { useOwnFeedsContext } from '../own-feeds-context';
 import {
-  FeedResponse,
+  type FeedResponse,
   useFeedsClient,
   useOwnFollows,
 } from '@stream-io/feeds-react-sdk';
@@ -34,13 +34,17 @@ export const ToggleFollowButton = ({
     await ownTimeline?.getOrCreate({ watch: true, limit: 10 });
   }, [feed, ownTimeline]);
 
-  const toggleFollow = useCallback(() => {
-    if (isFollowing) {
-      unfollow();
-    } else {
-      follow();
+  const toggleFollow = useCallback(async () => {
+    try {
+      if (isFollowing) {
+        await unfollow();
+      } else {
+        await follow();
+      }
+    } catch (error) {
+      console.error(error);
     }
-  }, [isFollowing, feed, follow, unfollow]);
+  }, [isFollowing, follow, unfollow]);
 
   return (
     <button

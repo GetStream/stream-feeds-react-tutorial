@@ -1,5 +1,5 @@
 import {
-  ActivityResponse,
+  type ActivityResponse,
   useClientConnectedUser,
 } from '@stream-io/feeds-react-sdk';
 import { ToggleFollowButton } from '../ToggleFollowButton';
@@ -9,13 +9,14 @@ import { CommentComposer } from '../comments/CommentComposer';
 
 export const Activity = ({ activity }: { activity: ActivityResponse }) => {
   const currentUser = useClientConnectedUser();
+  const imageUrl = activity.attachments[0]?.image_url;
 
   return (
     <div className="w-full p-4 bg-base-100 card border border-base-300">
       <div className="w-full flex items-start gap-4">
         <div className="avatar flex-shrink-0">
           <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary  flex items-center justify-center text-white text-lg font-semibold">
-            <span>{activity.user?.name?.[0]}</span>
+            <span>{activity.user.name?.[0]}</span>
           </div>
         </div>
         <div className="w-full flex flex-col items-start gap-4">
@@ -24,14 +25,15 @@ export const Activity = ({ activity }: { activity: ActivityResponse }) => {
             <span className="text-sm text-base-content/80">
               {activity.created_at.toLocaleString()}
             </span>
-            {activity.current_feed?.feed !== `user:${currentUser?.id}` && (
-              <ToggleFollowButton feed={activity.current_feed!} />
-            )}
+            {activity.current_feed &&
+              activity.current_feed.feed !== `user:${currentUser?.id}` && (
+                <ToggleFollowButton feed={activity.current_feed} />
+              )}
           </div>
           <p className="w-full">{activity.text}</p>
-          {activity.attachments.length > 0 && (
+          {imageUrl && (
             <img
-              src={activity.attachments[0].image_url}
+              src={imageUrl}
               alt="Uploaded image"
               className="w-50 h-50 object-cover rounded-lg"
             />

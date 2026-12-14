@@ -582,22 +582,22 @@
   resolved "https://registry.yarnpkg.com/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.53.3.tgz#38ae84f4c04226c1d56a3b17296ef1e0460ecdfe"
   integrity sha512-UhTd8u31dXadv0MopwGgNOBpUVROFKWVQgAg5N1ESyCz8AuBcMqm4AuTjrwgQKGDfoFuz02EuMRHQIw/frmYKQ==
 
-"@stream-io/feeds-client@2.9.0":
-  version "2.9.0"
-  resolved "https://registry.yarnpkg.com/@stream-io/feeds-client/-/feeds-client-2.9.0.tgz#57e2d0ab096288642972e9a0346d779a087f5581"
-  integrity sha512-//5HED7dYZzdgnGPltqT/DdD9BSOhIwHG2wAjlEe+/C/Mtl0EeZfLt029Iqg1+63dqrQP/9ChPKIrjUBFYpcvQ==
+"@stream-io/feeds-client@2.11.0":
+  version "2.11.0"
+  resolved "https://registry.yarnpkg.com/@stream-io/feeds-client/-/feeds-client-2.11.0.tgz#8e9f0f2ffa35869361c5e9a6924445b2f050d2f7"
+  integrity sha512-+8nd9aB6WGQRaxemvyHNz7+9vRsdPPKD2Po1s8Rt6Yd1rHU6g00/+xLwg9Fm+OHuNRUEH0IWycAUjwubHFQs9g==
   dependencies:
     "@stream-io/filter" "^1.0.1"
     "@stream-io/logger" "^2.0.0"
     "@stream-io/state-store" "^1.1.6"
     axios "^1.13.6"
 
-"@stream-io/feeds-react-sdk@^1.0.23":
-  version "1.0.23"
-  resolved "https://registry.yarnpkg.com/@stream-io/feeds-react-sdk/-/feeds-react-sdk-1.0.23.tgz#e8d6665514c6ed0e629fc7a9720133ca96d122d1"
-  integrity sha512-t/Zi3ynL82Qi2Zt+T081TR7c9RhaQ0aqgYtJO21xFTSVzRvdrcJz0tM2CpvVKWnONz8d1k3sRadU3s2ObgGsmg==
+"@stream-io/feeds-react-sdk@^1.0.25":
+  version "1.0.25"
+  resolved "https://registry.yarnpkg.com/@stream-io/feeds-react-sdk/-/feeds-react-sdk-1.0.25.tgz#1cba857e56379b622e735e2906400db573816eba"
+  integrity sha512-br6RQOfqWbTyXxS41jpXbj7LWCo1KhKM8puuUUMFhDcZlK9aDlt2dIq7kSpMecNKqRZTbMuw3T7SlJqBMsyfBA==
   dependencies:
-    "@stream-io/feeds-client" "2.9.0"
+    "@stream-io/feeds-client" "2.11.0"
     use-sync-external-store "^1.6.0"
 
 "@stream-io/filter@^1.0.1":

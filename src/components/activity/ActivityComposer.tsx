@@ -8,16 +8,20 @@ export const ActivityComposer = () => {
   const [imageUrl, setImageUrl] = useState<string | undefined>(undefined);
 
   const sendActivity = useCallback(async () => {
-    await feed?.addActivity({
-      text: newText,
-      // Type can be any string you want
-      type: 'post',
-      attachments: imageUrl
-        ? [{ type: 'image', image_url: imageUrl, custom: {} }]
-        : [],
-    });
-    setNewText('');
-    setImageUrl(undefined);
+    try {
+      await feed?.addActivity({
+        text: newText,
+        // Type can be any string you want
+        type: 'post',
+        attachments: imageUrl
+          ? [{ type: 'image', image_url: imageUrl, custom: {} }]
+          : [],
+      });
+      setNewText('');
+      setImageUrl(undefined);
+    } catch (error) {
+      console.error(error);
+    }
   }, [feed, newText, imageUrl]);
 
   return (

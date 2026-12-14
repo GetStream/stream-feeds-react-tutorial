@@ -5,7 +5,7 @@ import {
 } from '@stream-io/feeds-react-sdk';
 import {
   createContext,
-  PropsWithChildren,
+  type PropsWithChildren,
   useContext,
   useEffect,
   useState,
@@ -43,14 +43,17 @@ export const OwnFeedsContextProvider = ({ children }: PropsWithChildren) => {
     Promise.all([
       feed.getOrCreate({ watch: true }),
       timeline.getOrCreate({ watch: true, limit: 10 }),
-    ]).then(() => {
-      if (cancelled) return;
-      // You typically create these relationships on your server-side, we do this here for simplicity
-      const alreadyFollows = feed.currentState.own_follows?.find(
-        (follow) => follow.source_feed.feed === timeline.feed,
-      );
-      if (!alreadyFollows) timeline.follow(feed);
-    });
+    ])
+      .then(async () => {
+        if (cancelled) return;
+        // You typically create these relationships on your server-side, we do this here for simplicity
+        const alreadyFollows = feed.currentState.own_follows?.find(
+          (follow) => follow.source_feed.feed === timeline.feed,
+        );
+        if (!alreadyFollows) await timeline.follow(feed);
+      })
+      // The tutorial only logs failed requests, a real application should show them to the user
+      .catch(console.error);
 
     return () => {
       cancelled = true;
